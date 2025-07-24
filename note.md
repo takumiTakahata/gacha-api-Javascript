@@ -11,10 +11,10 @@
 - [x] note.mdファイルの作成と初期作業ログ記載
 
 ### 2. ガチャコンポーネントの実装
-- [ ] `src/components/`ディレクトリの作成
-- [ ] `GachaButton.jsx`コンポーネントの作成
-- [ ] `GachaResult.jsx`コンポーネントの作成
-- [ ] `GachaContainer.jsx`メインコンテナの作成
+- [x] `src/components/`ディレクトリの作成
+- [x] `GachaButton.jsx`コンポーネントの作成
+- [x] `GachaResult.jsx`コンポーネントの作成
+- [x] `GachaContainer.jsx`メインコンテナの作成
 
 ### 3. API通信機能の実装
 - [ ] `src/services/`ディレクトリの作成
@@ -61,3 +61,10 @@
   - Biome設定ファイルを作成、フォーマット・lintルールを設定
   - package.jsonに各種npmスクリプトを追加
   - 各設定ファイルを個別にコミット（1ファイル=1コミット）
+
+- ✅ ガチャコンポーネントの実装を完了
+  - src/components/ディレクトリを作成
+  - GachaButton.jsx: ローディング状態対応、TailwindCSSスタイリング
+  - GachaResult.jsx: ランク別表示、エラーハンドリング、アニメーション
+  - GachaContainer.jsx: 状態管理、API通信、コンポーネント統合
+  - 各コンポーネントを個別にコミット
