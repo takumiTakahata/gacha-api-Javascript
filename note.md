@@ -4,11 +4,11 @@
 
 
 ### 1. 環境設定・準備
-- [ ] .gitignoreファイルの作成（node_modules、dist等を除外）
-- [ ] TailwindCSSの設定確認・調整
-- [ ] Vitestの設定確認
-- [ ] Biomeの設定確認（コードフォーマット・lint）
-- [ ] note.mdファイルの作成と初期作業ログ記載
+- [x] .gitignoreファイルの作成（node_modules、dist等を除外）
+- [x] TailwindCSSの設定確認・調整
+- [x] Vitestの設定確認
+- [x] Biomeの設定確認（コードフォーマット・lint）
+- [x] note.mdファイルの作成と初期作業ログ記載
 
 ### 2. ガチャコンポーネントの実装
 - [ ] `src/components/`ディレクトリの作成
@@ -52,3 +52,12 @@
 - [ ] note.mdの最終更新
 
 ## 作業ログ
+
+### 2025-07-24
+- ✅ 環境設定・準備を完了
+  - 必要な依存関係をインストール（TailwindCSS、Vitest、Biome、Testing Library）
+  - TailwindCSS設定ファイルを作成・設定
+  - Vitest設定をvite.config.jsに追加、テストセットアップファイルを作成
+  - Biome設定ファイルを作成、フォーマット・lintルールを設定
+  - package.jsonに各種npmスクリプトを追加
+  - 各設定ファイルを個別にコミット（1ファイル=1コミット）
