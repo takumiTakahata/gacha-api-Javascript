@@ -10,7 +10,10 @@
     "preview": "vite preview",
     "test": "vitest",
     "test:run": "vitest run",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "format": "biome format --write src/",
+    "lint:biome": "biome lint src/",
+    "check": "biome check src/"
   },
   "dependencies": {
     "react": "^19.1.0",
