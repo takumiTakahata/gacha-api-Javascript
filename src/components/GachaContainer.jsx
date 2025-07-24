@@ -1,82 +1,50 @@
-import { useState } from 'react'
-import GachaButton from './GachaButton'
-import GachaResult from './GachaResult'
+import { useGacha } from '../hooks/useGacha'
 
 /**
- * ガチャアプリのメインコンテナコンポーネント
- * ガチャの状態管理とAPI呼び出しを担当
+ * ガチャアプリのメインコンテナコンポーネント（シンプル版）
  */
 function GachaContainer() {
-  const [result, setResult] = useState(null)
-  const [isLoading, setIsLoading] = useState(false)
-  const [error, setError] = useState(null)
-
-  /**
-   * ガチャAPIを呼び出す関数
-   */
-  const executeGacha = async () => {
-    setIsLoading(true)
-    setError(null)
-    setResult(null)
-
-    try {
-      const response = await fetch('http://127.0.0.1:8000/gacha')
-      
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`)
-      }
-      
-      const data = await response.json()
-      
-      // レスポンスの形式をチェック
-      if (!data.result) {
-        throw new Error('不正なレスポンス形式です')
-      }
-      
-      // 有効なランクかチェック
-      const validRanks = ['S', 'A', 'B', 'C', 'D']
-      if (!validRanks.includes(data.result)) {
-        throw new Error('不正なガチャ結果です')
-      }
-      
-      setResult(data.result)
-    } catch (err) {
-      console.error('ガチャAPI呼び出しエラー:', err)
-      setError(err.message || 'ガチャの実行に失敗しました')
-    } finally {
-      setIsLoading(false)
-    }
-  }
+  const { result, isLoading, error, executeGacha } = useGacha()
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-100 to-pink-100 py-12 px-4">
-      <div className="max-w-2xl mx-auto">
-        {/* ヘッダー */}
-        <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-gray-800 mb-4">
-            🎰 ガチャアプリ
-          </h1>
-          <p className="text-lg text-gray-600">
-            運試しにガチャを引いてみよう！
-          </p>
-        </div>
-
-        {/* ガチャボタン */}
-        <div className="text-center mb-8">
-          <GachaButton
+    <div className="min-h-screen flex items-center justify-center bg-gray-100 p-4">
+      <div className="w-full max-w-md p-6 bg-white rounded-lg shadow-md">
+        <h1 className="text-2xl font-bold text-center mb-6">ガチャアプリ</h1>
+        
+        <div className="text-center mb-6">
+          <button
             onClick={executeGacha}
-            isLoading={isLoading}
             disabled={isLoading}
-          />
+            className={`
+              px-6 py-3 rounded-lg font-medium
+              ${isLoading 
+                ? 'bg-gray-400 cursor-not-allowed' 
+                : 'bg-blue-500 hover:bg-blue-600 text-white'
+              }
+            `}
+          >
+            {isLoading ? 'ガチャ実行中...' : 'ガチャを引く'}
+          </button>
         </div>
 
-        {/* 結果表示 */}
-        <GachaResult result={result} error={error} />
+        {error && (
+          <div className="mb-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded">
+            エラー: {error}
+          </div>
+        )}
 
-        {/* フッター */}
-        <div className="mt-12 text-center text-sm text-gray-500">
-          <p>各ランクの出現確率: S(5%) A(15%) B(25%) C(30%) D(25%)</p>
-        </div>
+        {result && (
+          <div className="text-center p-4 bg-gray-100 rounded">
+            <div className="text-3xl font-bold mb-2">{result}ランク</div>
+            <div className="text-gray-600">おめでとうございます！</div>
+          </div>
+        )}
+
+        {!result && !error && !isLoading && (
+          <div className="text-center text-gray-500">
+            ガチャボタンを押してください
+          </div>
+        )}
       </div>
     </div>
   )
