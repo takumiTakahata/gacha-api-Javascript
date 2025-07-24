@@ -4,10 +4,11 @@
 
 // API設定
 const API_CONFIG = {
-  baseUrl: 'http://127.0.0.1:8000',
+  baseUrl: '/api', // プロキシ経由でアクセス
   timeout: 10000, // 10秒
   retryCount: 3,
   retryDelay: 1000, // 1秒
+  enableMockFallback: true, // モックフォールバックを有効化
 }
 
 /**
@@ -116,6 +117,24 @@ const validateGachaResponse = (data) => {
 }
 
 /**
+ * モックガチャ結果を生成する関数
+ * @returns {Object} モックガチャ結果
+ */
+const generateMockResult = () => {
+  const ranks = ['S', 'A', 'B', 'C', 'D']
+  const weights = [5, 15, 25, 30, 25] // 確率重み
+  
+  let random = Math.random() * 100
+  for (let i = 0; i < ranks.length; i++) {
+    random -= weights[i]
+    if (random <= 0) {
+      return { result: ranks[i] }
+    }
+  }
+  return { result: 'D' } // フォールバック
+}
+
+/**
  * ガチャAPIを呼び出す関数
  * @returns {Promise<Object>} ガチャ結果 { result: string }
  * @throws {GachaApiError} API呼び出しエラー
@@ -169,6 +188,15 @@ export const executeGachaApi = async () => {
 
       return data
     } catch (error) {
+      // モックフォールバック機能
+      if (API_CONFIG.enableMockFallback && (
+        error instanceof TypeError && error.message.includes('fetch')
+      )) {
+        console.warn('API接続に失敗しました。モックデータを使用します:', error.message)
+        await delay(1000) // 1秒待機してリアルなレスポンス時間をシミュレート
+        return generateMockResult()
+      }
+
       // ネットワークエラーの場合
       if (error instanceof TypeError && error.message.includes('fetch')) {
         throw new GachaApiError('ネットワークエラーが発生しました。接続を確認してください。')
