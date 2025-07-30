@@ -51,6 +51,12 @@
 - [x] 動作確認（開発サーバーでの動作テスト）
 - [x] note.mdの最終更新
 
+### 9. グレード色表示問題の修正
+- [x] TailwindCSS v4対応（@import "tailwindcss"に変更）
+- [x] グレード色のコントラスト向上（500系統→700系統）
+- [x] テストファイルの色クラス期待値更新
+- [x] 色表示の動作確認とテスト検証
+
 ## 作業ログ
 
 ### 2025-07-24
@@ -107,6 +113,15 @@
   - ガチャアプリのUI表示・機能動作正常
   - 全開発手順チェックリスト完了
 
+### 2025-08-01
+- ✅ グレード色表示問題の修正完了（Step 9）
+  - TailwindCSS v4対応: index.cssを@import "tailwindcss"に変更
+  - グレード色のコントラスト向上: text-*-500からtext-*-700に変更
+  - GachaContainer.jsxのgetGradeColor()関数を更新
+  - GachaContainer.test.jsxの色クラス期待値を700系統に同期
+  - 全25テストが正常にパスすることを確認
+  - feature/grade-color-fixブランチでの作業完了
+
 ## プロジェクト完成
 
 ✅ **ガチャ画面開発が完全に完了しました！**
@@ -120,7 +135,7 @@
 
 ### 技術スタック
 - **フロントエンド**: React 19, Vite
-- **スタイリング**: TailwindCSS
+- **スタイリング**: TailwindCSS v4
 - **テスト**: Vitest, Testing Library
 - **コード品質**: Biome（lint + format）
 - **CI/CD**: GitHub Actions, Dependabot
@@ -133,3 +148,9 @@
 - **Biomeチェック**: 全ファイル通過 ✅
 - **アクセシビリティ**: 対応済み ✅
 - **レスポンシブ**: 対応済み ✅
+
+### 最新の修正（Step 9）
+- **TailwindCSS v4対応**: @import "tailwindcss"に更新
+- **グレード色のコントラスト向上**: text-*-500からtext-*-700に変更
+- **視認性向上**: より濃い色での表示で可読性アップ
+- **テスト整合性**: 実装とテストの色クラス期待値を同期

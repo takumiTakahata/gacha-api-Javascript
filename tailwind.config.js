@@ -5,7 +5,14 @@ export default {
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        // カスタム色の定義（必要に応じて）
+      },
+    },
   },
   plugins: [],
+  corePlugins: {
+    // すべてのプラグインを有効にする
+  },
 }

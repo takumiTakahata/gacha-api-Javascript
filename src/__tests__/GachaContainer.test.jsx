@@ -66,19 +66,19 @@ describe('GachaContainer 統合テスト', () => {
       // グレードに応じた色クラスをテスト
       switch (grade) {
         case 'S':
-          expect(resultDiv).toHaveClass('text-yellow-500')
+          expect(resultDiv).toHaveClass('text-yellow-700')
           break
         case 'A':
-          expect(resultDiv).toHaveClass('text-red-500')
+          expect(resultDiv).toHaveClass('text-red-700')
           break
         case 'B':
-          expect(resultDiv).toHaveClass('text-blue-500')
+          expect(resultDiv).toHaveClass('text-blue-700')
           break
         case 'C':
-          expect(resultDiv).toHaveClass('text-green-500')
+          expect(resultDiv).toHaveClass('text-green-700')
           break
         case 'D':
-          expect(resultDiv).toHaveClass('text-gray-500')
+          expect(resultDiv).toHaveClass('text-gray-700')
           break
       }
 
