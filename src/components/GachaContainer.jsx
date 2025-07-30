@@ -6,6 +6,28 @@ import { useGacha } from '../hooks/useGacha'
 function GachaContainer() {
   const { result, isLoading, error, executeGacha } = useGacha()
 
+  /**
+   * グレードに応じた色クラスを取得
+   * @param {string} grade - ガチャ結果のグレード
+   * @returns {string} TailwindCSSのクラス名
+   */
+  const getGradeColor = (grade) => {
+    switch (grade) {
+      case 'S':
+        return 'text-yellow-500' // 金色
+      case 'A':
+        return 'text-red-500' // 赤色
+      case 'B':
+        return 'text-blue-500' // 青色
+      case 'C':
+        return 'text-green-500' // 緑色
+      case 'D':
+        return 'text-gray-500' // 灰色
+      default:
+        return 'text-gray-500'
+    }
+  }
+
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100 p-4">
       <div className="w-full max-w-md p-6 bg-white rounded-lg shadow-md">
@@ -34,8 +56,8 @@ function GachaContainer() {
         )}
 
         {result && (
-          <div className="text-center p-4 bg-gray-100 rounded">
-            <div className="text-3xl font-bold mb-2">{result}ランク</div>
+          <div className="text-center p-4 rounded bg-gray-50">
+            <div className={`text-3xl font-bold mb-2 ${getGradeColor(result)}`}>{result}ランク</div>
             <div className="text-gray-600">おめでとうございます！</div>
           </div>
         )}
