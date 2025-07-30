@@ -1,0 +1,30 @@
+version: 2
+updates:
+  # NPMパッケージの自動更新
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Tokyo"
+    open-pull-requests-limit: 5
+    reviewers:
+      - "takumiTakahata"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    
+  # GitHub Actionsの自動更新
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+      time: "09:00"
+      timezone: "Asia/Tokyo"
+    open-pull-requests-limit: 3
+    reviewers:
+      - "takumiTakahata"
+    commit-message:
+      prefix: "ci"
+      include: "scope"

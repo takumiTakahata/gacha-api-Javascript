@@ -48,12 +48,24 @@ function GachaResult({ result, error }) {
       <div className="mt-8 p-6 bg-red-100 border border-red-300 rounded-lg">
         <div className="flex items-center">
           <div className="flex-shrink-0">
-            <svg className="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
-              <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
+            <svg
+              className="h-5 w-5 text-red-400"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+              aria-label="エラーアイコン"
+            >
+              <title>エラーアイコン</title>
+              <path
+                fillRule="evenodd"
+                d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
+                clipRule="evenodd"
+              />
             </svg>
           </div>
           <div className="ml-3">
-            <h3 className="text-sm font-medium text-red-800">エラーが発生しました</h3>
+            <h3 className="text-sm font-medium text-red-800">
+              エラーが発生しました
+            </h3>
             <div className="mt-2 text-sm text-red-700">
               <p>{error}</p>
             </div>
@@ -66,14 +78,12 @@ function GachaResult({ result, error }) {
   // 結果表示
   if (result) {
     return (
-      <div className={`mt-8 p-8 rounded-lg border-2 border-gray-200 ${getBackgroundStyle(result)}`}>
+      <div
+        className={`mt-8 p-8 rounded-lg border-2 border-gray-200 ${getBackgroundStyle(result)}`}
+      >
         <div className="text-center">
-          <div className={getResultStyle(result)}>
-            {result}ランク
-          </div>
-          <p className="text-lg text-gray-700 mb-4">
-            おめでとうございます！
-          </p>
+          <div className={getResultStyle(result)}>{result}ランク</div>
+          <p className="text-lg text-gray-700 mb-4">おめでとうございます！</p>
           <div className="text-sm text-gray-600">
             {result === 'S' && '✨ 最高レア！素晴らしい運の持ち主ですね！'}
             {result === 'A' && '🌟 高レア獲得！とても運が良いです！'}

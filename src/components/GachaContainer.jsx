@@ -32,16 +32,18 @@ function GachaContainer() {
     <div className="min-h-screen flex items-center justify-center bg-gray-100 p-4">
       <div className="w-full max-w-md p-6 bg-white rounded-lg shadow-md">
         <h1 className="text-2xl font-bold text-center mb-6">ガチャアプリ</h1>
-        
+
         <div className="text-center mb-6">
           <button
+            type="button"
             onClick={executeGacha}
             disabled={isLoading}
             className={`
               px-6 py-3 rounded-lg font-medium
-              ${isLoading 
-                ? 'bg-gray-400 cursor-not-allowed' 
-                : 'bg-blue-500 hover:bg-blue-600 text-white'
+              ${
+                isLoading
+                  ? 'bg-gray-400 cursor-not-allowed'
+                  : 'bg-blue-500 hover:bg-blue-600 text-white'
               }
             `}
           >
@@ -57,7 +59,9 @@ function GachaContainer() {
 
         {result && (
           <div className="text-center p-4 rounded bg-gray-50">
-            <div className={`text-3xl font-bold mb-2 ${getGradeColor(result)}`}>{result}ランク</div>
+            <div className={`text-3xl font-bold mb-2 ${getGradeColor(result)}`}>
+              {result}ランク
+            </div>
             <div className="text-gray-600">おめでとうございます！</div>
           </div>
         )}
