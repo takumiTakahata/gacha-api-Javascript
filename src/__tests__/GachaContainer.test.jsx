@@ -22,7 +22,7 @@ describe('GachaContainer 統合テスト', () => {
   })
 
   it('ガチャ実行が成功して結果が表示される', async () => {
-    const mockResult = 'S'
+    const mockResult = { result: 'S' }
     vi.mocked(executeGachaApi).mockResolvedValueOnce(mockResult)
 
     render(<GachaContainer />)
@@ -43,7 +43,7 @@ describe('GachaContainer 統合テスト', () => {
     
     for (const grade of grades) {
       // モックをグレード別に設定
-      vi.mocked(executeGachaApi).mockResolvedValueOnce(grade)
+      vi.mocked(executeGachaApi).mockResolvedValueOnce({ result: grade })
       
       render(<GachaContainer />)
       
@@ -125,7 +125,7 @@ describe('GachaContainer 統合テスト', () => {
     render(<GachaContainer />)
 
     for (let i = 0; i < mockResults.length; i++) {
-      vi.mocked(executeGachaApi).mockResolvedValueOnce(mockResults[i])
+      vi.mocked(executeGachaApi).mockResolvedValueOnce({ result: mockResults[i] })
 
       const button = screen.getByText(/ガチャを引く|ガチャ実行中.../)
       
@@ -161,7 +161,7 @@ describe('GachaContainer 統合テスト', () => {
     })
 
     // 2回目のガチャで成功
-    const mockResult = 'A'
+    const mockResult = { result: 'A' }
     vi.mocked(executeGachaApi).mockResolvedValueOnce(mockResult)
 
     fireEvent.click(screen.getByText('ガチャを引く'))
