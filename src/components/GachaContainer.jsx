@@ -80,8 +80,12 @@ function GachaContainer() {
         )}
 
         {result && (
-          <div className={`text-center p-8 rounded-xl border-4 shadow-xl ${getGradeBackground(result)}`}>
-            <div className={`text-6xl font-black mb-4 ${getGradeColor(result)} drop-shadow-2xl`}>
+          <div
+            className={`text-center p-8 rounded-xl border-4 shadow-xl ${getGradeBackground(result)}`}
+          >
+            <div
+              className={`text-6xl font-black mb-4 ${getGradeColor(result)} drop-shadow-2xl`}
+            >
               {result}ランク
             </div>
             <div className="text-gray-800 text-xl font-bold mb-2">
