@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react'
+import { useCallback, useState } from 'react'
 import { executeGachaApi } from '../services/gachaApi'
 
 /**
@@ -22,9 +22,9 @@ export const useGacha = () => {
     try {
       const data = await executeGachaApi()
       setResult(data.result)
-      
+
       // 履歴に追加
-      setHistory(prev => [
+      setHistory((prev) => [
         ...prev,
         {
           result: data.result,
@@ -67,10 +67,13 @@ export const useGacha = () => {
       }
     }
 
-    const rankCounts = history.reduce((acc, item) => {
-      acc[item.result] = (acc[item.result] || 0) + 1
-      return acc
-    }, { S: 0, A: 0, B: 0, C: 0, D: 0 })
+    const rankCounts = history.reduce(
+      (acc, item) => {
+        acc[item.result] = (acc[item.result] || 0) + 1
+        return acc
+      },
+      { S: 0, A: 0, B: 0, C: 0, D: 0 }
+    )
 
     const total = history.length
     const rankPercentages = Object.keys(rankCounts).reduce((acc, rank) => {
@@ -91,7 +94,7 @@ export const useGacha = () => {
     isLoading,
     error,
     history,
-    
+
     // 関数
     executeGacha,
     resetResult,

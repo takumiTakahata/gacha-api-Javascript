@@ -1,5 +1,5 @@
-import { renderHook, act } from '@testing-library/react'
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { act, renderHook } from '@testing-library/react'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { useGacha } from '../hooks/useGacha'
 import * as gachaApi from '../services/gachaApi'
 
@@ -65,7 +65,9 @@ describe('useGacha', () => {
 
   it('エラーが正しく処理される', async () => {
     const errorMessage = 'ネットワークエラーが発生しました'
-    vi.mocked(gachaApi.executeGachaApi).mockRejectedValueOnce(new Error(errorMessage))
+    vi.mocked(gachaApi.executeGachaApi).mockRejectedValueOnce(
+      new Error(errorMessage)
+    )
 
     const { result } = renderHook(() => useGacha())
 
@@ -101,7 +103,7 @@ describe('useGacha', () => {
 
   it('履歴のクリアが正しく動作する', async () => {
     const mockResults = [{ result: 'A' }, { result: 'B' }, { result: 'C' }]
-    
+
     for (const mockResult of mockResults) {
       vi.mocked(gachaApi.executeGachaApi).mockResolvedValueOnce(mockResult)
     }

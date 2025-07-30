@@ -5,10 +5,10 @@
  * @param {string} props.size - サイズ（small, medium, large）
  * @param {string} props.color - 色（primary, secondary, success, warning, error）
  */
-function LoadingSpinner({ 
-  message = 'ローディング中...', 
+function LoadingSpinner({
+  message = 'ローディング中...',
   size = 'medium',
-  color = 'primary' 
+  color = 'primary',
 }) {
   // サイズに応じたクラス
   const sizeClasses = {
@@ -45,9 +45,7 @@ function LoadingSpinner({
         aria-label={message}
       />
       {message && (
-        <p className={`text-gray-600 ${textSizeClasses[size]}`}>
-          {message}
-        </p>
+        <p className={`text-gray-600 ${textSizeClasses[size]}`}>{message}</p>
       )}
     </div>
   )

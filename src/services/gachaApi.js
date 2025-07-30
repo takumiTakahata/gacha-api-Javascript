@@ -28,7 +28,7 @@ class GachaApiError extends Error {
  * @param {number} ms - 遅延時間（ミリ秒）
  * @returns {Promise} 遅延Promise
  */
-const delay = (ms) => new Promise(resolve => setTimeout(resolve, ms))
+const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
 /**
  * タイムアウト付きfetch関数
@@ -37,7 +37,11 @@ const delay = (ms) => new Promise(resolve => setTimeout(resolve, ms))
  * @param {number} timeout - タイムアウト時間（ミリ秒）
  * @returns {Promise<Response>} レスポンス
  */
-const fetchWithTimeout = async (url, options = {}, timeout = API_CONFIG.timeout) => {
+const fetchWithTimeout = async (
+  url,
+  options = {},
+  timeout = API_CONFIG.timeout
+) => {
   const controller = new AbortController()
   const timeoutId = setTimeout(() => controller.abort(), timeout)
 
@@ -64,7 +68,11 @@ const fetchWithTimeout = async (url, options = {}, timeout = API_CONFIG.timeout)
  * @param {number} retryDelay - リトライ間隔（ミリ秒）
  * @returns {Promise} API呼び出し結果
  */
-const withRetry = async (apiCall, retryCount = API_CONFIG.retryCount, retryDelay = API_CONFIG.retryDelay) => {
+const withRetry = async (
+  apiCall,
+  retryCount = API_CONFIG.retryCount,
+  retryDelay = API_CONFIG.retryDelay
+) => {
   let lastError
 
   for (let attempt = 0; attempt <= retryCount; attempt++) {
@@ -72,7 +80,7 @@ const withRetry = async (apiCall, retryCount = API_CONFIG.retryCount, retryDelay
       return await apiCall()
     } catch (error) {
       lastError = error
-      
+
       // 最後の試行の場合はそのままエラーを投げる
       if (attempt === retryCount) {
         break
@@ -103,7 +111,7 @@ const validateGachaResponse = (data) => {
   }
 
   // resultフィールドの存在チェック
-  if (!data.hasOwnProperty('result')) {
+  if (!Object.hasOwn(data, 'result')) {
     return false
   }
 
@@ -123,7 +131,7 @@ const validateGachaResponse = (data) => {
 const generateMockResult = () => {
   const ranks = ['S', 'A', 'B', 'C', 'D']
   const weights = [5, 15, 25, 30, 25] // 確率重み
-  
+
   let random = Math.random() * 100
   for (let i = 0; i < ranks.length; i++) {
     random -= weights[i]
@@ -146,14 +154,14 @@ export const executeGachaApi = async () => {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
-          'Accept': 'application/json',
+          Accept: 'application/json',
         },
       })
 
       // HTTPステータスコードのチェック
       if (!response.ok) {
         let errorMessage = `HTTP error! status: ${response.status}`
-        
+
         // ステータスコード別のエラーメッセージ
         switch (response.status) {
           case 400:
@@ -177,29 +185,44 @@ export const executeGachaApi = async () => {
       let data
       try {
         data = await response.json()
-      } catch (parseError) {
-        throw new GachaApiError('レスポンスの解析に失敗しました', response.status, response)
+      } catch (_parseError) {
+        throw new GachaApiError(
+          'レスポンスの解析に失敗しました',
+          response.status,
+          response
+        )
       }
 
       // レスポンスバリデーション
       if (!validateGachaResponse(data)) {
-        throw new GachaApiError('不正なレスポンス形式です', response.status, response)
+        throw new GachaApiError(
+          '不正なレスポンス形式です',
+          response.status,
+          response
+        )
       }
 
       return data
     } catch (error) {
       // モックフォールバック機能
-      if (API_CONFIG.enableMockFallback && (
-        error instanceof TypeError && error.message.includes('fetch')
-      )) {
-        console.warn('API接続に失敗しました。モックデータを使用します:', error.message)
+      if (
+        API_CONFIG.enableMockFallback &&
+        error instanceof TypeError &&
+        error.message.includes('fetch')
+      ) {
+        console.warn(
+          'API接続に失敗しました。モックデータを使用します:',
+          error.message
+        )
         await delay(1000) // 1秒待機してリアルなレスポンス時間をシミュレート
         return generateMockResult()
       }
 
       // ネットワークエラーの場合
       if (error instanceof TypeError && error.message.includes('fetch')) {
-        throw new GachaApiError('ネットワークエラーが発生しました。接続を確認してください。')
+        throw new GachaApiError(
+          'ネットワークエラーが発生しました。接続を確認してください。'
+        )
       }
 
       // 既にGachaApiErrorの場合はそのまま再投げ
@@ -221,12 +244,16 @@ export const executeGachaApi = async () => {
  */
 export const checkApiHealth = async () => {
   try {
-    const response = await fetchWithTimeout(`${API_CONFIG.baseUrl}/health`, {
-      method: 'GET',
-    }, 5000) // 5秒タイムアウト
+    const response = await fetchWithTimeout(
+      `${API_CONFIG.baseUrl}/health`,
+      {
+        method: 'GET',
+      },
+      5000
+    ) // 5秒タイムアウト
 
     return response.ok
-  } catch (error) {
+  } catch (_error) {
     return false
   }
 }

@@ -1,11 +1,17 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { render, screen, fireEvent, waitFor, cleanup } from '@testing-library/react'
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from '@testing-library/react'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import GachaContainer from '../components/GachaContainer'
 import { executeGachaApi } from '../services/gachaApi'
 
 // gachaApiをモック化
 vi.mock('../services/gachaApi', () => ({
-  executeGachaApi: vi.fn()
+  executeGachaApi: vi.fn(),
 }))
 
 describe('GachaContainer 統合テスト', () => {
@@ -26,37 +32,37 @@ describe('GachaContainer 統合テスト', () => {
     vi.mocked(executeGachaApi).mockResolvedValueOnce(mockResult)
 
     render(<GachaContainer />)
-    
+
     const button = screen.getByText('ガチャを引く')
     fireEvent.click(button)
-    
+
     // 結果の表示を待つ
     await waitFor(() => {
       expect(screen.getByText('Sランク')).toBeInTheDocument()
     })
-    
+
     expect(screen.getByText('おめでとうございます！')).toBeInTheDocument()
   })
 
   it('各グレードが適切な色で表示される', async () => {
     const grades = ['S', 'A', 'B', 'C', 'D']
-    
+
     for (const grade of grades) {
       // モックをグレード別に設定
       vi.mocked(executeGachaApi).mockResolvedValueOnce({ result: grade })
-      
+
       render(<GachaContainer />)
-      
+
       const button = screen.getByText('ガチャを引く')
       fireEvent.click(button)
-      
+
       // 結果の表示を待つ
       await waitFor(() => {
         expect(screen.getByText(`${grade}ランク`)).toBeInTheDocument()
       })
-      
+
       const resultDiv = screen.getByText(`${grade}ランク`)
-      
+
       // グレードに応じた色クラスをテスト
       switch (grade) {
         case 'S':
@@ -75,7 +81,7 @@ describe('GachaContainer 統合テスト', () => {
           expect(resultDiv).toHaveClass('text-gray-500')
           break
       }
-      
+
       cleanup()
     }
   })
@@ -85,10 +91,10 @@ describe('GachaContainer 統合テスト', () => {
     vi.mocked(executeGachaApi).mockRejectedValueOnce(new Error(errorMessage))
 
     render(<GachaContainer />)
-    
+
     const button = screen.getByText('ガチャを引く')
     fireEvent.click(button)
-    
+
     // エラーメッセージの表示を待つ
     await waitFor(() => {
       expect(screen.getByText(`エラー: ${errorMessage}`)).toBeInTheDocument()
@@ -125,10 +131,12 @@ describe('GachaContainer 統合テスト', () => {
     render(<GachaContainer />)
 
     for (let i = 0; i < mockResults.length; i++) {
-      vi.mocked(executeGachaApi).mockResolvedValueOnce({ result: mockResults[i] })
+      vi.mocked(executeGachaApi).mockResolvedValueOnce({
+        result: mockResults[i],
+      })
 
-      const button = screen.getByText(/ガチャを引く|ガチャ実行中.../)
-      
+      const _button = screen.getByText(/ガチャを引く|ガチャ実行中.../)
+
       // ボタンが有効になるまで待機
       await waitFor(() => {
         expect(screen.getByText('ガチャを引く')).toBeInTheDocument()
@@ -171,18 +179,33 @@ describe('GachaContainer 統合テスト', () => {
     })
 
     // エラーメッセージが消えていることを確認
-    expect(screen.queryByText(`エラー: ${errorMessage}`)).not.toBeInTheDocument()
+    expect(
+      screen.queryByText(`エラー: ${errorMessage}`)
+    ).not.toBeInTheDocument()
   })
 
   it('レスポンシブデザインのクラスが適用される', () => {
     render(<GachaContainer />)
 
     // コンテナーの外側div（最上位）のクラスをテスト
-    const outerContainer = screen.getByText('ガチャアプリ').closest('div').parentElement
-    expect(outerContainer).toHaveClass('min-h-screen', 'flex', 'items-center', 'justify-center')
+    const outerContainer = screen
+      .getByText('ガチャアプリ')
+      .closest('div').parentElement
+    expect(outerContainer).toHaveClass(
+      'min-h-screen',
+      'flex',
+      'items-center',
+      'justify-center'
+    )
 
-    // 内側のコンテナーのクラスをテスト  
+    // 内側のコンテナーのクラスをテスト
     const innerContainer = screen.getByText('ガチャアプリ').closest('div')
-    expect(innerContainer).toHaveClass('w-full', 'max-w-md', 'bg-white', 'rounded-lg', 'shadow-md')
+    expect(innerContainer).toHaveClass(
+      'w-full',
+      'max-w-md',
+      'bg-white',
+      'rounded-lg',
+      'shadow-md'
+    )
   })
 })
