@@ -41,9 +41,8 @@ function LoadingSpinner({
           ${sizeClasses[size]}
           ${colorClasses[color]}
         `}
-        role="status"
-        aria-label={message}
       />
+      <span className="sr-only">{message}</span>
       {message && (
         <p className={`text-gray-600 ${textSizeClasses[size]}`}>{message}</p>
       )}
