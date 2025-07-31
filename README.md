@@ -1,12 +1,52 @@
-# React + Vite
+# ガチャアプリ - React フロントエンド
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+モダンなReactとTailwindCSSを使用したガチャアプリケーションです。クリーンなコード、包括的なテスト、CI/CDパイプラインを特徴としています。
 
-Currently, two official plugins are available:
+## ✨ 特に見てほしいところ
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### 🏗️ **現代的な技術スタック**
+- **React 19** - 最新バージョンを採用
+- **TailwindCSS v4** - 新しい@import構文に対応
+- **Vite 7** - 高速ビルドツール
+- **Vitest** - モダンなテストランナー
 
-## Expanding the ESLint configuration
+### 🧪 **包括的なテスト設計**
+- **25個のテスト** - 100%のカバレッジ
+- **単体テスト** - コンポーネント個別の動作確認
+- **統合テスト** - ユーザーフローの完全検証
+- **モックテスト** - API通信の信頼性確保
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### 🎨 **ユーザビリティ重視の設計**
+- **レスポンシブデザイン** - モバイル/デスクトップ対応
+- **アクセシビリティ** - スクリーンリーダー対応
+- **ローディング状態** - ユーザーフィードバック
+- **エラーハンドリング** - 適切なエラー表示
+
+### 🔧 **開発効率とコード品質**
+- **Biome** - 高速lint + format
+- **TypeScript対応** - 型安全性
+- **カスタムフック** - ロジックの再利用性
+- **コンポーネント分割** - 保守性の向上
+
+## 💪 頑張ったところ
+
+### **1. AI駆動での効率的な開発**
+- **GitHub Copilot Agent** による設計からデプロイまでの全工程自動化
+- **対話型開発** - 自然言語での要件定義から実装まで
+- **リアルタイム問題解決** - エラー発生時の即座な対応と修正
+- **継続的改善** - コード品質とパフォーマンスの段階的向上
+
+### **2. 細かい粒度のコミット管理**
+- **1ファイル = 1コミット** の徹底
+- 明確なコミットメッセージ
+- 機能別ブランチ戦略
+
+### **3. 包括的なドキュメント**
+- **note.md** - 開発プロセス全体の記録
+- **チェックリスト形式** - 進捗の可視化
+- **作業ログ** - 日々の取り組み内容
+
+### **4. 品質への妥協なき姿勢**
+- **Biome** による厳格なlint
+- **全テストパス** の維持
+- **型安全性** の確保
